@@ -1,0 +1,161 @@
+/* Aggiunte per la pagina Discipline Orientali: stessi colori e caratteri di uisp.css */
+:root {
+  --verde: #007f47;
+  --verde-2: #579a4d;
+  --verde-3: #82b479;
+  --verde-4: #accca7;
+  --giallo: #ffde01;
+  --grigio: #444444;
+  --grigio-testo: #555555;
+}
+
+html { scroll-behavior: smooth; }
+.sezione-do { scroll-margin-top: 10px; }
+
+#uisp-titolo h3.titolo-lungo { font-size: 300%; }
+@media (max-width: 767px) {
+  #uisp-titolo h3.titolo-lungo { font-size: 180%; }
+}
+
+/* Titolo di sezione, come le testate dei box del sito */
+.do-titolo {
+  background-color: var(--verde-2);
+  color: #fff;
+  font-weight: 600;
+  padding: 4px 8px;
+  margin: 24px 0 12px 0;
+  font-size: 100%;
+  text-transform: uppercase;
+}
+.do-titolo:first-child { margin-top: 10px; }
+
+.uisp-content p.lead-do { font-size: 100%; line-height: 1.6; }
+
+/* ---------- ORGANIGRAMMA ---------- */
+.org-vertice {
+  max-width: 360px;
+  margin: 0 auto;
+  background: var(--verde);
+  color: #fff;
+  text-align: center;
+  padding: 12px 10px;
+}
+.org-vertice .org-nome { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 120%; }
+.org-vertice .org-ruolo { font-size: 85%; }
+.org-vertice .org-nota { font-size: 75%; opacity: .85; margin-top: 2px; }
+.org-linea { width: 2px; height: 18px; background: var(--verde-3); margin: 0 auto; }
+.org-gruppo-titolo {
+  border-top: 2px solid var(--verde-3);
+  padding-top: 8px;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  color: var(--grigio);
+  font-size: 85%;
+  text-transform: uppercase;
+  text-align: center;
+}
+.org-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.org-card {
+  border: 1px solid #dddddd;
+  border-left: 4px solid var(--verde-2);
+  background: #fff;
+  padding: 6px 8px;
+  font-size: 80%;
+  line-height: 1.35;
+}
+.org-card .org-etichetta { color: #777; text-transform: uppercase; font-size: 85%; font-weight: 700; }
+.org-card .org-persona { color: #222; font-weight: 600; }
+.org-card.vuota { border-left-color: #dddddd; }
+.org-card.vuota .org-persona { color: #999; font-weight: 400; font-style: italic; }
+.org-card a { color: inherit; }
+
+/* ---------- CALENDARIO ---------- */
+.cal-filtri { margin-bottom: 10px; font-size: 80%; }
+.cal-filtri .btn { border-radius: 0; font-weight: 700; padding: 2px 10px; }
+.cal-filtri .btn.attivo { background: var(--verde); color: #fff; border-color: var(--verde); }
+.cal-mese {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  color: var(--verde);
+  text-transform: uppercase;
+  font-size: 85%;
+  border-bottom: 1px solid #dddddd;
+  margin: 14px 0 6px 0;
+  padding-bottom: 2px;
+}
+.cal-riga { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px dotted #dddddd; }
+.cal-data {
+  flex: 0 0 58px;
+  text-align: center;
+  background: var(--verde-2);
+  color: #fff;
+  line-height: 1.1;
+  padding: 5px 0;
+  align-self: flex-start;
+}
+.cal-riga.settore .cal-data { background: #777777; }
+.cal-data .g { font-size: 140%; font-weight: 700; font-family: "Montserrat", sans-serif; }
+.cal-data .m { font-size: 65%; text-transform: uppercase; }
+.cal-testo { font-size: 80%; line-height: 1.4; }
+.cal-testo .cal-tit { font-weight: 700; color: #222; font-size: 110%; }
+.cal-testo .cal-info { color: #777; }
+.cal-testo .cal-desc { margin-top: 2px; }
+.cal-badge {
+  display: inline-block;
+  font-size: 75%;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0 5px;
+  margin-right: 4px;
+  color: #fff;
+  background: var(--verde-3);
+}
+.cal-riga.settore .cal-badge { background: #aaaaaa; }
+.cal-azioni { margin-top: 3px; }
+.cal-azioni a { margin-right: 12px; font-weight: 600; color: var(--verde); }
+.cal-riga.passato { opacity: .5; }
+.cal-legenda { font-size: 70%; color: #777; margin-top: 8px; }
+.cal-legenda span { display: inline-block; width: 10px; height: 10px; margin: 0 3px 0 10px; vertical-align: middle; }
+
+/* ---------- EVENTI ---------- */
+#uisp-news-grandi .uisp-news-grandi { cursor: pointer; }
+.uisp-news-grandi .copertina { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #ddd; }
+.uisp-news-grandi .copertina img { width: 100%; height: 100%; object-fit: cover; }
+.uisp-news-grandi .icona-media {
+  position: absolute; right: 6px; bottom: 6px;
+  background: rgba(0,0,0,.6); color: #fff; font-size: 70%; padding: 2px 6px;
+}
+.galleria { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; }
+.galleria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in; }
+.modal-content { border-radius: 0; }
+.modal-header { background: var(--verde-2); color: #fff; }
+.modal-header .close { color: #fff; opacity: .9; }
+.modal-body video, .modal-body iframe { width: 100%; aspect-ratio: 16 / 9; background: #000; border: 0; margin-bottom: 10px; }
+#foto-grande { position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 2000; display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+#foto-grande img { max-width: 95vw; max-height: 92vh; }
+
+/* ---------- COLONNA DESTRA ---------- */
+#boxdx .lista-prossimi li { padding: 6px; font-size: 80%; border-bottom: 1px solid #eee; list-style: none; }
+#boxdx .lista-prossimi { padding: 0; margin: 0; }
+#boxdx .lista-prossimi .d { color: var(--verde); font-weight: 700; }
+#boxdx video { width: 100%; display: block; background: #000; }
+#boxdx .panel-body.testo { padding: 8px !important; font-size: 80%; }
+#boxdx .logo-do { display: block; max-width: 220px; margin: 10px auto; }
+
+/* ---------- CONTATTI ---------- */
+.contatti-box { border: 1px solid #dddddd; border-top: 3px solid var(--verde-2); padding: 10px; font-size: 80%; margin-bottom: 10px; background: #fff; }
+.contatti-box h4 { font-weight: 700; font-size: 110%; margin-top: 0; color: #222; }
+.contatti-box .fa-solid, .contatti-box .fa-brands { width: 18px; color: var(--verde-2); }
+
+/* Dati da confermare: visibili solo in bozza */
+.da-verificare { outline: 2px dashed #ff8c00; outline-offset: 1px; }
+.da-verificare::after { content: " ⚠"; color: #ff8c00; }
+body.pubblicato .da-verificare { outline: none; }
+body.pubblicato .da-verificare::after { content: ""; }
+
+.firma-pagina { font-size: 70%; color: #777; text-align: right; margin: 20px 10px 10px 0; }
