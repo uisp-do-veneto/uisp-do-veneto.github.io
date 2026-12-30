@@ -11,7 +11,7 @@
 */
 window.DATI = {
 
-  aggiornato: "2026-12-21",
+  aggiornato: "2026-12-30",
 
   presentazione:
     "Il Settore Discipline Orientali (DO) di UISP Veneto riunisce le associazioni che praticano " +
@@ -69,7 +69,19 @@ window.DATI = {
     { data: "2027-04-04", ora: "8:00-13:00", titolo: "UISP Martial Games, 5ª edizione", tipo: "trasversale", luogo: "Palazzetto dello sport, Bresseo di Teolo (PD)",
       descrizione: "La festa-gara delle arti marziali per bambini e ragazzi, con le prove di tutte le discipline." },
     { data: "2027-05-15", fine: "2027-05-16", titolo: "Giocagin Padova", tipo: "trasversale", luogo: "Padova",
-      descrizione: "Le discipline orientali in piazza con il Team Esibizioni." }
+      descrizione: "Le discipline orientali in piazza con il Team Esibizioni." },
+
+    // Formazione Muay Luang 2027 (locandina del settore Muay Thai, Matteo Giacometti, 28/12/2026).
+    // Sedico (BL): date da confermare con Matteo, sulla locandina "16-17 marzo" (martedì e mercoledì).
+    { data: "2027-01-15", fine: "2027-01-17", titolo: "Formazione Muay Luang: mani nude e spada corta", tipo: "settore", disciplina: "Muay Thai", luogo: "Padova",
+      descrizione: "Muay tradizionale. Venerdì 15 (17:00-20:00) solo maestri, istruttori e allenatori; sabato 16 programma base mani nude (10:00-13:00 e 14:00-17:00) e domenica 17 programma base Krabi, spada corta (10:00-13:00), aperti a tutti.",
+      link: "https://wa.me/393335343675", link_testo: "Info e prenotazioni (WhatsApp)" },
+    { data: "2027-02-05", fine: "2027-02-07", titolo: "Formazione Muay Luang: Krabi, spada corta", tipo: "settore", disciplina: "Muay Thai", luogo: "Padova",
+      descrizione: "Muay tradizionale. Venerdì 5 (17:00-20:00) solo maestri, istruttori e allenatori; sabato 6 (10:00-13:00 e 14:00-17:00) e domenica 7 (10:00-13:00) programma base Krabi, aperti a tutti.",
+      link: "https://wa.me/393335343675", link_testo: "Info e prenotazioni (WhatsApp)" },
+    { data: "2027-06-19", fine: "2027-06-20", titolo: "Formazione Muay Luang: esami", tipo: "settore", disciplina: "Muay Thai", luogo: "Padova",
+      descrizione: "Muay tradizionale. Sabato 19 spada ed esami, domenica 20 programma base mani nude ed esami.",
+      link: "https://wa.me/393335343675", link_testo: "Info e prenotazioni (WhatsApp)" }
   ],
 
   /* ---------------- EVENTI CON FOTO E VIDEO ----------------
