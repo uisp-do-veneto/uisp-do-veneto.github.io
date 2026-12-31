@@ -53,8 +53,8 @@
     if (filtro) filtroCal = filtro; else filtro = filtroCal;
     var disc = $("#cal-disciplina").val();
     var righe = cal.filter(function (e) {
-      // con una disciplina scelta: i suoi eventi più quelli aperti a tutte le discipline
-      if (disc && e.tipo !== "trasversale" && e.disciplina !== disc) return false;
+      // con una disciplina scelta: solo gli eventi di quella disciplina
+      if (disc && (e.tipo === "trasversale" || e.disciplina !== disc)) return false;
       if (filtro === "prossimi") return fineEvento(e) >= oggi;
       if (filtro === "trasversale") return e.tipo === "trasversale" && fineEvento(e) >= oggi;
       return true;
