@@ -48,8 +48,13 @@
       "&dates=" + d1 + "/" + d2 + "&location=" + encodeURIComponent(e.luogo || "") +
       "&details=" + encodeURIComponent((e.ora ? "Orario: " + e.ora + "\n" : "") + (e.descrizione || "") + "\nUISP Discipline Orientali Veneto");
   }
+  var filtroCal = "prossimi";
   function disegnaCalendario(filtro) {
+    if (filtro) filtroCal = filtro; else filtro = filtroCal;
+    var disc = $("#cal-disciplina").val();
     var righe = cal.filter(function (e) {
+      // con una disciplina scelta: i suoi eventi più quelli aperti a tutte le discipline
+      if (disc && e.tipo !== "trasversale" && e.disciplina !== disc) return false;
       if (filtro === "prossimi") return fineEvento(e) >= oggi;
       if (filtro === "trasversale") return e.tipo === "trasversale" && fineEvento(e) >= oggi;
       return true;
@@ -74,6 +79,12 @@
     });
     document.getElementById("cal").innerHTML = html || "<p>Nessun appuntamento in programma.</p>";
   }
+  var discCal = {};
+  cal.forEach(function (e) { if (e.tipo !== "trasversale" && e.disciplina) discCal[e.disciplina] = 1; });
+  Object.keys(discCal).sort(function (x, y) { return x.localeCompare(y, "it"); }).forEach(function (v) {
+    $("#cal-disciplina").append($("<option>").val(v).text(v));
+  });
+  $("#cal-disciplina").on("change", function () { disegnaCalendario(); });
   disegnaCalendario("prossimi");
   $(".cal-filtri .btn").on("click", function () {
     $(".cal-filtri .btn").removeClass("attivo"); $(this).addClass("attivo");

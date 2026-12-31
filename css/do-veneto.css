@@ -179,3 +179,4 @@ body.pubblicato .da-verificare::after { content: ""; }
 .ass-card p i { color: #579a4d; width: 16px; }
 .ass-contatti a { margin-right: 10px; }
 .cal-periodo { font-size: 14px; line-height: 1.2; display: inline-block; }
+.cal-filtri select { display: inline-block; width: auto; min-width: 180px; height: 30px; padding: 4px 8px; font-size: 100%; vertical-align: middle; }
