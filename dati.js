@@ -64,6 +64,9 @@ window.DATI = {
     { data: "2027-01-31", ora: "pomeriggio", titolo: "Campionato Interregionale di Kata UISP", tipo: "settore", disciplina: "Karate", luogo: "Palazzetto dello sport, Bresseo di Teolo (PD)",
       link: "https://docs.google.com/forms/d/e/1FAIpQLSfgH56LF0L21fm8epqs80vlCaQ0hPEfZbW5df7kDv4e3W7Ewg/viewform", link_testo: "Iscriviti" },
     { data: "2027-02-13", titolo: "Festa per i 10 anni del Club DAO", tipo: "settore", disciplina: "Qwan Ki Do", luogo: "da definire" },
+    // periodo: evento senza giorno fisso; data serve solo a metterlo in ordine (inizio del periodo)
+    { data: "2027-03-01", periodo: "mar-apr", titolo: "1° Raduno Regionale di Judo", tipo: "settore", disciplina: "Judo", luogo: "sede da definire",
+      descrizione: "Allenamento regionale di primavera aperto alle associazioni di judo, anche di altri enti e federazioni. Lo organizzano Guido Marsciani e Marco Gennari: data e sede in arrivo." },
     { data: "2027-03-14", ora: "mattina", titolo: "Torneo Sticky Hands", tipo: "trasversale", luogo: "Palazzetto dello sport, Bresseo di Teolo (PD)",
       descrizione: "Torneo pilota regionale aperto a tutte le discipline: si gioca a contatto, mani incollate, senza colpire." },
     { data: "2027-04-04", ora: "8:00-13:00", titolo: "UISP Martial Games, 5ª edizione", tipo: "trasversale", luogo: "Palazzetto dello sport, Bresseo di Teolo (PD)",

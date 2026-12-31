@@ -159,3 +159,23 @@ body.pubblicato .da-verificare { outline: none; }
 body.pubblicato .da-verificare::after { content: ""; }
 
 .firma-pagina { font-size: 70%; color: #777; text-align: right; margin: 20px 10px 10px 0; }
+
+/* Dove praticare */
+.dove-intro { margin-bottom: 10px; }
+.dove-filtri { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.dove-filtri select { width: auto; min-width: 200px; display: inline-block; }
+#dove-conta { color: #777; font-size: 90%; }
+#mappa-dove { height: 380px; border: 1px solid #ddd; margin-bottom: 12px; z-index: 0; }
+#lista-dove { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.ass-card { position: relative; background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #579a4d; padding: 10px 12px; cursor: pointer; }
+.ass-card:hover { background: #f6faf5; }
+.ass-card.esempio { border-left-color: #f8b133; }
+.ass-esempio { position: absolute; top: 6px; right: 8px; background: #f8b133; color: #222; font-size: 70%; font-weight: 700; padding: 1px 6px; text-transform: uppercase; }
+.ass-nome { font-weight: 700; color: #222; margin-bottom: 4px; padding-right: 60px; }
+.ass-disc { margin-bottom: 6px; }
+.ass-disc .cal-badge { margin-right: 2px; }
+.ass-comitato { color: #777; font-size: 85%; }
+.ass-card p { margin: 2px 0; font-size: 90%; }
+.ass-card p i { color: #579a4d; width: 16px; }
+.ass-contatti a { margin-right: 10px; }
+.cal-periodo { font-size: 14px; line-height: 1.2; display: inline-block; }

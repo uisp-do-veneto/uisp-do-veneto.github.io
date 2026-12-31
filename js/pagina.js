@@ -59,17 +59,17 @@
       var d = data(e.data);
       var mese = MESI[d.getMonth()] + " " + d.getFullYear();
       if (mese !== meseCorrente) { html += '<div class="cal-mese">' + mese + "</div>"; meseCorrente = mese; }
-      var giorni = e.fine ? d.getDate() + "-" + data(e.fine).getDate() : d.getDate();
+      var giorni = e.periodo ? '<span class="cal-periodo">' + esc(e.periodo) + "</span>" : (e.fine ? d.getDate() + "-" + data(e.fine).getDate() : d.getDate());
       var passato = fineEvento(e) < oggi;
       html += '<div class="cal-riga ' + (e.tipo === "trasversale" ? "trasversale" : "settore") + (passato ? " passato" : "") + verif(e.da_verificare) + '">' +
-        '<div class="cal-data"><div class="g">' + giorni + '</div><div class="m">' + MESI_BREVI[d.getMonth()] + "</div></div>" +
+        '<div class="cal-data"><div class="g">' + giorni + '</div><div class="m">' + (e.periodo ? "da definire" : MESI_BREVI[d.getMonth()]) + "</div></div>" +
         '<div class="cal-testo"><div class="cal-tit">' + esc(e.titolo) + "</div>" +
         '<div class="cal-info"><span class="cal-badge">' + (e.tipo === "trasversale" ? "tutte le discipline" : esc(e.disciplina || "disciplina")) + "</span>" +
         (e.ora ? esc(e.ora) + " · " : "") + esc(e.luogo || "") + "</div>" +
         (e.descrizione ? '<div class="cal-desc">' + esc(e.descrizione) + "</div>" : "") +
         (passato ? "" : '<div class="cal-azioni">' +
           (e.link ? '<a href="' + esc(e.link) + '" target="_blank" rel="noopener"><i class="fa-solid fa-pen-to-square"></i> ' + esc(e.link_testo || "Informazioni") + "</a>" : "") +
-          '<a href="' + linkGoogle(e) + '" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-plus"></i> Aggiungi al tuo calendario</a></div>') +
+          (e.periodo ? "" : '<a href="' + linkGoogle(e) + '" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-plus"></i> Aggiungi al tuo calendario</a>') + "</div>") +
         "</div></div>";
     });
     document.getElementById("cal").innerHTML = html || "<p>Nessun appuntamento in programma.</p>";
@@ -82,7 +82,7 @@
 
   /* Prossimi appuntamenti (colonna destra) */
   document.getElementById("prossimi").innerHTML = cal.filter(function (e) { return fineEvento(e) >= oggi; }).slice(0, 4).map(function (e) {
-    return '<li><span class="d">' + dataLunga(e.data) + "</span><br>" + esc(e.titolo) + "</li>";
+    return '<li><span class="d">' + (e.periodo ? esc(e.periodo) + " " + data(e.data).getFullYear() + ", data da definire" : dataLunga(e.data)) + "</span><br>" + esc(e.titolo) + "</li>";
   }).join("") + '<li><a href="#calendario">Tutto il calendario »</a></li>';
 
   /* Video */
@@ -126,6 +126,69 @@
   $(document).on("click", ".galleria img", function () {
     $("#foto-grande img").attr("src", this.src); $("#foto-grande").css("display", "flex");
   });
+
+  /* Dove praticare: associazioni con filtri e mappa (dati in associazioni.js) */
+  (function () {
+    var A = (window.ASSOCIAZIONI || []).slice().sort(function (a, b) {
+      return (a.comitato + a.nome).localeCompare(b.comitato + b.nome, "it");
+    });
+    if (!A.length) { $("#dove-praticare, #voce-dove").hide(); return; }
+    function unici(f) { var s = {}; A.forEach(function (a) { [].concat(a[f]).forEach(function (v) { if (v) s[v] = 1; }); });
+      return Object.keys(s).sort(function (x, y) { return x.localeCompare(y, "it"); }); }
+    unici("comitato").forEach(function (v) { $("#filtro-comitato").append($("<option>").val(v).text(v)); });
+    unici("discipline").forEach(function (v) { $("#filtro-disciplina").append($("<option>").val(v).text(v)); });
+
+    var mappa = null, segni = [];
+    if (window.L) {
+      mappa = L.map("mappa-dove", { scrollWheelZoom: false }).setView([45.55, 11.9], 8);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(mappa);
+    } else { $("#mappa-dove").hide(); }
+
+    function scheda(a, i) {
+      var righe = "";
+      if (a.indirizzo) righe += '<p><i class="fa-solid fa-location-dot"></i> ' + esc(a.indirizzo) + "</p>";
+      else righe += '<p><i class="fa-solid fa-location-dot"></i> ' + esc(a.comune || "sede da confermare") + "</p>";
+      if (a.orari) righe += '<p><i class="fa-regular fa-clock"></i> ' + esc(a.orari) + "</p>";
+      if (a.eta) righe += '<p><i class="fa-solid fa-users"></i> ' + esc(a.eta) + "</p>";
+      var contatti = [];
+      if (a.telefono) contatti.push('<a href="https://wa.me/' + a.telefono.replace(/[^0-9]/g, "") + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + esc(a.telefono) + "</a>");
+      if (a.email) contatti.push('<a href="mailto:' + esc(a.email) + '"><i class="fa-solid fa-envelope"></i> ' + esc(a.email) + "</a>");
+      if (a.sito) contatti.push('<a href="' + esc(a.sito) + '" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> sito</a>');
+      return '<div class="ass-card' + (a.esempio ? " esempio" : "") + '" data-ass="' + i + '">' +
+        (a.esempio ? '<span class="ass-esempio">esempio</span>' : "") +
+        '<div class="ass-nome">' + esc(a.nome) + "</div>" +
+        '<div class="ass-disc">' + [].concat(a.discipline).map(function (d) { return '<span class="cal-badge">' + esc(d) + "</span>"; }).join(" ") +
+        ' <span class="ass-comitato">' + esc(a.comitato) + "</span></div>" + righe +
+        (contatti.length ? '<p class="ass-contatti">' + contatti.join(" ") + "</p>" : "") + "</div>";
+    }
+    function disegna() {
+      var fc = $("#filtro-comitato").val(), fd = $("#filtro-disciplina").val();
+      var vis = A.map(function (a, i) { return { a: a, i: i }; }).filter(function (x) {
+        return (!fc || x.a.comitato === fc) && (!fd || [].concat(x.a.discipline).indexOf(fd) >= 0);
+      });
+      $("#lista-dove").html(vis.map(function (x) { return scheda(x.a, x.i); }).join("") || "<p>Nessuna associazione per questa scelta.</p>");
+      $("#dove-conta").text(vis.length === 1 ? "1 associazione" : vis.length + " associazioni");
+      if (!mappa) return;
+      segni.forEach(function (m) { mappa.removeLayer(m); }); segni = [];
+      var punti = [];
+      vis.forEach(function (x) {
+        if (x.a.lat == null) return;
+        var m = L.marker([x.a.lat, x.a.lon]).addTo(mappa).bindPopup(
+          "<b>" + esc(x.a.nome) + "</b><br>" + esc([].concat(x.a.discipline).join(", ")) + "<br>" + esc(x.a.indirizzo || x.a.comune || ""));
+        m.idx = x.i; segni.push(m); punti.push([x.a.lat, x.a.lon]);
+      });
+      if (punti.length > 1) mappa.fitBounds(punti, { padding: [30, 30], maxZoom: 12 });
+      else if (punti.length === 1) mappa.setView(punti[0], 13);
+    }
+    $("#filtro-comitato, #filtro-disciplina").on("change", disegna);
+    $(document).on("click", ".ass-card", function () {
+      var i = +$(this).data("ass");
+      segni.forEach(function (m) { if (m.idx === i) { mappa.setView(m.getLatLng(), 13); m.openPopup(); } });
+      if (mappa) document.getElementById("mappa-dove").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    disegna();
+  })();
 
   /* Contatti */
   var s = D.contatti.settore, c = D.contatti.comitato;

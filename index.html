@@ -12,6 +12,7 @@
   <link href="css/uisp.css" rel="stylesheet">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.7.2/css/all.css" crossorigin="anonymous">
   <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Open+Sans" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link href="css/do-veneto.css" rel="stylesheet">
 </head>
 <body>
@@ -135,6 +136,7 @@
                   <li><a href="#chi-siamo">Chi siamo</a></li>
                   <li><a href="#organigramma">Organigramma</a></li>
                   <li><a href="#calendario">Calendario</a></li>
+                  <li id="voce-dove"><a href="#dove-praticare">Dove praticare</a></li>
                   <li><a href="#eventi">Eventi</a></li>
                   <li><a href="#contatti">Contatti</a></li>
                 </ul>
@@ -189,6 +191,18 @@
                 <span style="background:#579a4d"></span>aperto a tutte le discipline
                 <span style="background:#777777"></span>evento di una disciplina
               </div>
+            </div>
+
+            <div class="sezione-do" id="dove-praticare">
+              <div class="do-titolo">Dove praticare</div>
+              <p class="dove-intro">Le associazioni UISP di discipline orientali del Veneto. Scegli la tua zona o la disciplina che ti interessa e contatta direttamente l'associazione.</p>
+              <div class="dove-filtri">
+                <select id="filtro-comitato" class="form-control"><option value="">Tutti i Comitati</option></select>
+                <select id="filtro-disciplina" class="form-control"><option value="">Tutte le discipline</option></select>
+                <span id="dove-conta"></span>
+              </div>
+              <div id="mappa-dove"></div>
+              <div id="lista-dove"></div>
             </div>
 
             <div class="sezione-do" id="eventi">
@@ -267,7 +281,9 @@
 
 <script src="js/jquery.min.js"></script>
 <script src="js/bootstrap.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="dati.js"></script>
+<script src="associazioni.js"></script>
 <script src="js/pagina.js"></script>
 </body>
 </html>
